@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2e3039",
+                    "background": "#faf8ff",
+                    "outline": "#737686",
+                    "outline-variant": "#c3c6d7",
+                    "error": "#ba1a1a",
+                    "surface": "#faf8ff",
+                    "primary-container": "#2563eb",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-secondary-fixed-variant": "#005236",
+                    "secondary-container": "#6cf8bb",
+                    "surface-variant": "#e1e2ed",
+                    "surface-dim": "#d9d9e5",
+                    "surface-tint": "#0053db",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f0f0fb",
+                    "surface-container-high": "#e7e7f3",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#dbe1ff",
+                    "tertiary": "#943700",
+                    "on-tertiary-container": "#ffede6",
+                    "on-secondary-container": "#00714d",
+                    "tertiary-container": "#bc4800",
+                    "secondary": "#006c49",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-highest": "#e1e2ed",
+                    "on-surface-variant": "#434655",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-secondary-fixed": "#002113",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#faf8ff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "inverse-primary": "#b4c5ff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#00174b",
+                    "on-primary-container": "#eeefff",
+                    "surface-container-low": "#f3f3fe",
+                    "on-surface": "#191b23",
+                    "primary": "#004ac6",
+                    "surface-container": "#ededf9",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "on-background": "#191b23"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "container-max": "1120px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "h2": ["Inter"],
+                    "label-small": ["Public Sans"],
+                    "body-standard": ["Public Sans"],
+                    "body-question": ["Public Sans"],
+                    "label-bold": ["Public Sans"],
+                    "h3": ["Inter"],
+                    "h1": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-small": ["12px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "body-standard": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-question": ["16px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                    "label-bold": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-standard">
+<!-- TopNavBar -->
+<header class="bg-white dark:bg-slate-900 shadow-sm border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50">
+<div class="flex justify-between items-center h-16 px-6 max-w-[1120px] mx-auto w-full">
+<div class="flex items-center gap-sm">
+<span class="text-xl font-extrabold text-blue-700 dark:text-blue-500 tracking-tighter">QuizMaster Pro</span>
+</div>
+<nav class="hidden md:flex items-center space-x-lg font-['Inter'] text-sm tracking-tight font-medium">
+<a class="text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400 pb-1 cursor-pointer active:scale-95 duration-150" href="#">Explore</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors cursor-pointer active:scale-95 duration-150" href="#">Categories</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors cursor-pointer active:scale-95 duration-150" href="#">Leaderboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors cursor-pointer active:scale-95 duration-150" href="#">Help</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all active:scale-95 duration-150">Admin Login</button>
+<button class="px-4 py-2 text-sm font-semibold bg-primary-container text-on-primary rounded-lg shadow-sm hover:opacity-90 active:scale-95 transition-all duration-150">Get Started</button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="py-xl md:py-32 px-6">
+<div class="max-w-[1120px] mx-auto grid md:grid-cols-12 gap-xl items-center">
+<div class="md:col-span-7 flex flex-col space-y-lg">
+<div class="inline-flex items-center px-3 py-1 bg-primary-fixed text-on-primary-fixed rounded-full w-fit mb-2">
+<span class="material-symbols-outlined text-[18px] mr-1" data-icon="school">school</span>
+<span class="text-label-small font-label-bold uppercase tracking-wider">Academic Assessment Excellence</span>
+</div>
+<h1 class="font-h1 text-h1 text-slate-900 md:text-5xl lg:text-6xl tracking-tight">
+                        Test Your Knowledge
+                    </h1>
+<p class="font-body-standard text-body-standard text-on-surface-variant max-w-lg">
+                        The definitive platform for professional assessment and structured learning. Experience our disciplined card-based architecture designed to maximize focus and minimize cognitive load.
+                    </p>
+<div class="pt-md flex flex-col sm:flex-row gap-md">
+<button class="px-8 py-4 bg-primary-container text-on-primary rounded-lg font-h3 text-h3 shadow-lg hover:shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2">
+<span>Start Quiz</span>
+<span class="material-symbols-outlined" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="px-8 py-4 border border-outline text-on-surface font-h3 text-h3 rounded-lg hover:bg-surface-container-low transition-all active:scale-95">
+                            Browse Topics
+                        </button>
+</div>
+<div class="flex items-center gap-xl pt-lg border-t border-surface-variant">
+<div class="flex flex-col">
+<span class="font-h2 text-h2 text-primary">50k+</span>
+<span class="text-label-small text-on-surface-variant uppercase">Daily Active Learners</span>
+</div>
+<div class="flex flex-col">
+<span class="font-h2 text-h2 text-primary">1200+</span>
+<span class="text-label-small text-on-surface-variant uppercase">Curated Assessments</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-5 relative">
+<div class="aspect-square bg-white rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.1)] p-lg flex flex-col items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<img alt="Student learning" class="w-full h-full object-cover rounded-lg mb-lg" data-alt="A focused student sitting in a minimalist, bright study environment with high-key lighting and a soft white aesthetic. They are using a clean tablet interface showing academic assessment modules. The color palette is dominated by professional blues and pristine whites, creating an atmosphere of quiet concentration and intellectual rigor. The visual style is modern corporate minimalism with generous white space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHidHwekOMl-W552ti1SUi_0DAnQhmvmAJsQQuOF3NoJQRHpzkfgS6uqBqMyKa0bgv_dHdGSWG6F49RHv1XCUbf3rJ5BKYoPHNjk6YBHMyEt8YMUOsq2DlnAM2GdjlS4v-lOhERCJp_Fw5P4yvVYfLqwRS5I9inq0Yngs8vHfa2iek4nCSq74rxjPmOGUvAI1hXcJ8ZmTtF1yAmy7JEMyHtmXiLcTh9_nGM_xLE6RVWzAcASb12i1vBxQckx23L0BLBsi6opHrVe8"/>
+<div class="absolute bottom-10 right-10 bg-secondary-container p-4 rounded-xl shadow-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<div class="flex flex-col">
+<span class="font-label-bold text-on-secondary-container">Certified Progress</span>
+<span class="text-[10px] text-on-secondary-container/70 uppercase font-bold tracking-widest">Platform Authenticated</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Feature Section -->
+<section class="bg-surface-container-low py-xl px-6">
+<div class="max-w-[1120px] mx-auto">
+<div class="text-center mb-xl">
+<h2 class="font-h1 text-h1 mb-sm text-slate-900">Why QuizMaster Pro?</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto">Experience a learning ecosystem built on academic principles and modern UI standards.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="bg-white p-lg rounded-xl shadow-[0px_2px_8px_rgba(0,0,0,0.06)] hover:shadow-[0px_4px_12px_rgba(0,0,0,0.1)] transition-all">
+<span class="material-symbols-outlined text-primary mb-md text-3xl" data-icon="verified">verified</span>
+<h3 class="font-h3 text-h3 mb-sm">Verified Content</h3>
+<p class="text-on-surface-variant text-body-standard">Every question is vetted by subject matter experts to ensure professional rigor and accuracy.</p>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-[0px_2px_8px_rgba(0,0,0,0.06)] hover:shadow-[0px_4px_12px_rgba(0,0,0,0.1)] transition-all md:scale-105 border-2 border-primary/10">
+<span class="material-symbols-outlined text-primary mb-md text-3xl" data-icon="speed">speed</span>
+<h3 class="font-h3 text-h3 mb-sm">Real-time Analytics</h3>
+<p class="text-on-surface-variant text-body-standard">Track your progress with instant feedback and deep behavioral insights into your learning habits.</p>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-[0px_2px_8px_rgba(0,0,0,0.06)] hover:shadow-[0px_4px_12px_rgba(0,0,0,0.1)] transition-all">
+<span class="material-symbols-outlined text-primary mb-md text-3xl" data-icon="devices">devices</span>
+<h3 class="font-h3 text-h3 mb-sm">Universal Access</h3>
+<p class="text-on-surface-variant text-body-standard">Seamless transition between desktop and mobile with our responsive, cloud-synced architecture.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 mt-auto">
+<div class="max-w-[1120px] mx-auto py-12 px-6 flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="text-md font-bold text-slate-700 dark:text-slate-300">QuizMaster Pro</span>
+<p class="font-['Inter'] text-xs text-slate-500 dark:text-slate-400">© 2024 QuizMaster Pro. Professional Assessment Solutions.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-md font-['Inter'] text-xs text-slate-500 dark:text-slate-400">
+<a class="hover:text-blue-500 transition-colors transition-opacity duration-300" href="#">Privacy Policy</a>
+<a class="hover:text-blue-500 transition-colors transition-opacity duration-300" href="#">Terms of Service</a>
+<a class="hover:text-blue-500 transition-colors transition-opacity duration-300" href="#">Cookie Policy</a>
+<a class="hover:text-blue-500 transition-colors transition-opacity duration-300" href="#">Contact Us</a>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-primary transition-colors" data-icon="language">language</span>
+<span class="text-label-small text-slate-500">English (US)</span>
+</div>
+</div>
+</footer>
+</body></html>

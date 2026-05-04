@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QuizMaster Pro - Assessment Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2e3039",
+                    "background": "#faf8ff",
+                    "outline": "#737686",
+                    "outline-variant": "#c3c6d7",
+                    "error": "#ba1a1a",
+                    "surface": "#faf8ff",
+                    "primary-container": "#2563eb",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-secondary-fixed-variant": "#005236",
+                    "secondary-container": "#6cf8bb",
+                    "surface-variant": "#e1e2ed",
+                    "surface-dim": "#d9d9e5",
+                    "surface-tint": "#0053db",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f0f0fb",
+                    "surface-container-high": "#e7e7f3",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#dbe1ff",
+                    "tertiary": "#943700",
+                    "on-tertiary-container": "#ffede6",
+                    "on-secondary-container": "#00714d",
+                    "tertiary-container": "#bc4800",
+                    "secondary": "#006c49",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-highest": "#e1e2ed",
+                    "on-surface-variant": "#434655",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-secondary-fixed": "#002113",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#faf8ff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "inverse-primary": "#b4c5ff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#00174b",
+                    "on-primary-container": "#eeefff",
+                    "surface-container-low": "#f3f3fe",
+                    "on-surface": "#191b23",
+                    "primary": "#004ac6",
+                    "surface-container": "#ededf9",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "on-background": "#191b23"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "container-max": "1120px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "h2": ["Inter"],
+                    "label-small": ["Public Sans"],
+                    "body-standard": ["Public Sans"],
+                    "body-question": ["Public Sans"],
+                    "label-bold": ["Public Sans"],
+                    "h3": ["Inter"],
+                    "h1": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-small": ["12px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "body-standard": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-question": ["16px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                    "label-bold": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-ambient {
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.06);
+        }
+        .shadow-active {
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-standard text-on-surface">
+<!-- TopNavBar Component -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200 shadow-sm h-16">
+<div class="max-w-[1120px] mx-auto px-6 h-full flex justify-between items-center">
+<div class="flex items-center gap-md">
+<span class="text-xl font-extrabold text-blue-700 tracking-tighter font-h1">QuizMaster Pro</span>
+<div class="h-6 w-px bg-outline-variant mx-sm"></div>
+<div class="flex flex-col">
+<span class="text-label-small text-outline font-label-small">Assessment Mode</span>
+<span class="text-label-bold text-on-surface font-label-bold">Professional Certification Exam</span>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm bg-surface-container-low px-md py-xs rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-primary" data-icon="timer">timer</span>
+<span class="font-h3 text-h3 text-on-surface tabular-nums">24:15</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-label-bold px-lg py-sm rounded-lg transition-all active:scale-95 shadow-ambient">
+                    Submit Quiz
+                </button>
+</div>
+</div>
+</header>
+<main class="pt-xl pb-xl mt-16 max-w-[1120px] mx-auto px-6 grid grid-cols-12 gap-lg">
+<!-- Sidebar: Progress and Navigation Cluster -->
+<aside class="col-span-12 md:col-span-4 space-y-lg order-2 md:order-1">
+<div class="bg-white p-lg rounded-xl shadow-ambient border border-slate-100">
+<div class="flex justify-between items-end mb-md">
+<h3 class="font-h3 text-h3">Progress</h3>
+<span class="text-label-bold text-primary font-label-bold">Question 5 of 15</span>
+</div>
+<!-- Linear Progress Bar -->
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden mb-lg">
+<div class="h-full bg-primary rounded-full transition-all duration-500" style="width: 33.33%;"></div>
+</div>
+<div class="grid grid-cols-5 gap-sm">
+<!-- Nav Dots / Question Grid -->
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-secondary text-secondary bg-secondary-container/20">1</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-secondary text-secondary bg-secondary-container/20">2</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-secondary text-secondary bg-secondary-container/20">3</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-secondary text-secondary bg-secondary-container/20">4</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border-2 border-primary text-primary bg-primary-fixed">5</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-outline-variant text-outline hover:border-primary hover:text-primary transition-colors">6</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-outline-variant text-outline hover:border-primary hover:text-primary transition-colors">7</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-outline-variant text-outline hover:border-primary hover:text-primary transition-colors">8</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-outline-variant text-outline hover:border-primary hover:text-primary transition-colors">9</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-outline-variant text-outline hover:border-primary hover:text-primary transition-colors">10</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-outline-variant text-outline hover:border-primary hover:text-primary transition-colors">11</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-outline-variant text-outline hover:border-primary hover:text-primary transition-colors">12</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-outline-variant text-outline hover:border-primary hover:text-primary transition-colors">13</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-outline-variant text-outline hover:border-primary hover:text-primary transition-colors">14</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center font-label-bold border border-outline-variant text-outline hover:border-primary hover:text-primary transition-colors">15</button>
+</div>
+</div>
+<div class="bg-primary-fixed/30 p-lg rounded-xl border border-primary-fixed">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary" data-icon="lightbulb" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<div>
+<span class="font-label-bold text-primary block mb-xs">Study Tip</span>
+<p class="text-label-small text-on-surface-variant">Read all options carefully before selecting your final answer. There may be more than one plausible answer, but only one is the most accurate.</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Quiz Area -->
+<div class="col-span-12 md:col-span-8 order-1 md:order-2 space-y-lg">
+<div class="bg-white p-xl rounded-xl shadow-ambient border border-slate-100 min-h-[500px] flex flex-col">
+<!-- Question Header -->
+<div class="flex items-center gap-md mb-lg">
+<span class="bg-primary text-on-primary w-10 h-10 flex items-center justify-center rounded-lg font-h2 text-h2">5</span>
+<span class="text-label-bold text-outline uppercase tracking-wider font-label-bold">Multiple Choice</span>
+</div>
+<!-- Question Text -->
+<div class="mb-xl">
+<h2 class="font-h1 text-h1 text-on-surface mb-lg">Which architectural pattern is most effective for scaling high-frequency trading platforms requiring sub-millisecond latency?</h2>
+<div class="rounded-xl overflow-hidden mb-lg aspect-video w-full bg-surface-container-high relative">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80" data-alt="A highly detailed and sophisticated data visualization dashboard showing real-time network latency graphs and architectural node diagrams. The visual style is professional and minimalist, with a cool palette of blues and grays, set against a clean white light-mode background. The lighting is soft and corporate, emphasizing clarity and precision in a high-tech financial services context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC_Atc8UVFuRL_JfC37SRG6M6aGX7K7HtgF7-RMgx92j4iwxvhpKD1TqfGc__kYPiqpDJ8g3lpqjADmN7eKNh7ExL2vItdGG-oaU-EQ4RMwCcaAnjjHJN1Am9M5ikvsTap2RGYHvNPXFfgcFx6HsTn9T0pnCzGT02Y5OfAtDgjMU0KwKD5gcf_4fcMmWl7LuhHPkZM_OCPOuWEEUhS0XRVEbc0Ts9PZJLecFo60IjrJTKSV_4xmTceVKoPGXRkve4AKLgX4ASl4o8"/>
+</div>
+</div>
+<!-- Answer Options -->
+<div class="space-y-md flex-grow">
+<!-- Option A -->
+<button class="w-full text-left p-lg rounded-xl border-2 border-outline-variant hover:border-primary-fixed hover:bg-surface-container-low transition-all flex items-center gap-lg group">
+<span class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center font-label-bold text-outline group-hover:bg-primary-fixed group-hover:text-primary transition-colors">A</span>
+<span class="font-body-question text-body-question text-on-surface">Microservices architecture with centralized API Gateway</span>
+</button>
+<!-- Option B (Selected State) -->
+<button class="w-full text-left p-lg rounded-xl border-2 border-primary bg-primary-fixed/20 transition-all flex items-center gap-lg group shadow-active">
+<span class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center font-label-bold text-on-primary">B</span>
+<span class="font-body-question text-body-question text-primary font-semibold">Event-driven architecture with LMAX Disruptor pattern</span>
+</button>
+<!-- Option C -->
+<button class="w-full text-left p-lg rounded-xl border-2 border-outline-variant hover:border-primary-fixed hover:bg-surface-container-low transition-all flex items-center gap-lg group">
+<span class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center font-label-bold text-outline group-hover:bg-primary-fixed group-hover:text-primary transition-colors">C</span>
+<span class="font-body-question text-body-question text-on-surface">Three-tier monolithic architecture with SQL clustering</span>
+</button>
+<!-- Option D -->
+<button class="w-full text-left p-lg rounded-xl border-2 border-outline-variant hover:border-primary-fixed hover:bg-surface-container-low transition-all flex items-center gap-lg group">
+<span class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center font-label-bold text-outline group-hover:bg-primary-fixed group-hover:text-primary transition-colors">D</span>
+<span class="font-body-question text-body-question text-on-surface">Serverless functions with asynchronous cloud storage</span>
+</button>
+</div>
+<!-- Navigation Controls -->
+<div class="flex justify-between items-center pt-xl mt-auto">
+<button class="flex items-center gap-sm px-lg py-sm font-label-bold text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                        Previous
+                    </button>
+<div class="hidden sm:flex gap-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="w-4 h-2 rounded-full bg-primary"></span>
+<span class="w-2 h-2 rounded-full bg-surface-variant"></span>
+<span class="w-2 h-2 rounded-full bg-surface-variant"></span>
+</div>
+<button class="flex items-center gap-sm px-lg py-sm font-label-bold bg-primary text-on-primary rounded-lg shadow-ambient hover:bg-primary-container transition-all active:scale-95">
+                        Next Question
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Component -->
+<footer class="w-full border-t border-slate-100 bg-white mt-xl">
+<div class="max-w-[1120px] mx-auto py-12 px-6 flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex flex-col md:items-start items-center">
+<span class="text-md font-bold text-slate-700 font-h3">QuizMaster Pro</span>
+<p class="text-xs text-slate-500 font-label-small">© 2024 QuizMaster Pro. Professional Assessment Solutions.</p>
+</div>
+<div class="flex gap-lg">
+<a class="text-xs text-slate-500 hover:text-blue-500 transition-colors font-label-small" href="#">Privacy Policy</a>
+<a class="text-xs text-slate-500 hover:text-blue-500 transition-colors font-label-small" href="#">Terms of Service</a>
+<a class="text-xs text-slate-500 hover:text-blue-500 transition-colors font-label-small" href="#">Cookie Policy</a>
+<a class="text-xs text-slate-500 hover:text-blue-500 transition-colors font-label-small" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+</body></html>

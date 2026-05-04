@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e3039",
+                        "background": "#faf8ff",
+                        "outline": "#737686",
+                        "outline-variant": "#c3c6d7",
+                        "error": "#ba1a1a",
+                        "surface": "#faf8ff",
+                        "primary-container": "#2563eb",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-secondary-fixed-variant": "#005236",
+                        "secondary-container": "#6cf8bb",
+                        "surface-variant": "#e1e2ed",
+                        "surface-dim": "#d9d9e5",
+                        "surface-tint": "#0053db",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#f0f0fb",
+                        "surface-container-high": "#e7e7f3",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#dbe1ff",
+                        "tertiary": "#943700",
+                        "on-tertiary-container": "#ffede6",
+                        "on-secondary-container": "#00714d",
+                        "tertiary-container": "#bc4800",
+                        "secondary": "#006c49",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-secondary-fixed": "#002113",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "inverse-primary": "#b4c5ff",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#00174b",
+                        "on-primary-container": "#eeefff",
+                        "surface-container-low": "#f3f3fe",
+                        "on-surface": "#191b23",
+                        "primary": "#004ac6",
+                        "surface-container": "#ededf9",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-background": "#191b23"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "container-max": "1120px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xl": "40px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "label-small": ["Public Sans"],
+                        "body-standard": ["Public Sans"],
+                        "body-question": ["Public Sans"],
+                        "label-bold": ["Public Sans"],
+                        "h3": ["Inter"],
+                        "h1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-small": ["12px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "body-standard": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-question": ["16px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                        "label-bold": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #faf8ff;
+        }
+    </style>
+</head>
+<body class="font-body-standard text-on-background">
+<!-- TopNavBar -->
+<header class="bg-white dark:bg-slate-900 shadow-sm border-b border-slate-200 dark:border-slate-800 fixed top-0 full-width w-full z-50">
+<div class="flex justify-between items-center h-16 px-6 max-w-[1120px] mx-auto w-full">
+<div class="text-xl font-extrabold text-blue-700 dark:text-blue-500 tracking-tighter">QuizMaster Pro</div>
+<nav class="hidden md:flex space-x-lg items-center">
+<a class="font-['Inter'] text-sm tracking-tight font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Explore</a>
+<a class="font-['Inter'] text-sm tracking-tight font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Categories</a>
+<a class="font-['Inter'] text-sm tracking-tight font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Leaderboard</a>
+<a class="font-['Inter'] text-sm tracking-tight font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Help</a>
+</nav>
+<div class="flex items-center space-x-md">
+<button class="font-['Inter'] text-sm tracking-tight font-medium text-blue-600 dark:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all px-4 py-2 cursor-pointer active:scale-95 duration-150">Admin Login</button>
+<button class="bg-primary text-on-primary font-['Inter'] text-sm tracking-tight font-medium px-4 py-2 rounded-lg cursor-pointer active:scale-95 duration-150">Get Started</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-xl px-6 max-w-[1120px] mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Left Side: Results Header & Score -->
+<div class="md:col-span-12 lg:col-span-8 space-y-lg">
+<!-- Congratulations Message -->
+<div class="space-y-sm">
+<h1 class="font-h1 text-h1 text-on-background">Assessment Complete!</h1>
+<div class="flex items-center space-x-sm text-on-surface-variant">
+<span class="font-label-bold text-label-bold">Alex Johnson</span>
+<span class="text-outline">•</span>
+<span class="font-label-small text-label-small">Completed on October 24, 2024 at 14:32</span>
+</div>
+</div>
+<!-- Bento Style Score Card -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Main Score -->
+<div class="bg-surface-container-lowest p-xl rounded-xl border border-surface-variant shadow-[0px_2px_8px_rgba(0,0,0,0.06)] flex flex-col items-center justify-center text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 p-lg">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="stars" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<span class="font-label-bold text-secondary text-lg uppercase tracking-widest mb-sm">Final Score</span>
+<div class="text-[80px] font-extrabold text-primary leading-none mb-sm">80%</div>
+<div class="font-h3 text-h3 text-on-surface">12 out of 15 Correct</div>
+<div class="mt-lg flex items-center bg-secondary-container text-on-secondary-container px-lg py-sm rounded-full">
+<span class="material-symbols-outlined mr-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-bold">Status: Passed</span>
+</div>
+</div>
+<!-- Performance Stats -->
+<div class="grid grid-rows-2 gap-lg">
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-surface-variant shadow-[0px_2px_8px_rgba(0,0,0,0.06)] flex items-center space-x-lg">
+<div class="bg-primary-fixed p-md rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="timer">timer</span>
+</div>
+<div>
+<div class="text-outline font-label-small">Total Time Taken</div>
+<div class="text-h3 font-h3">18m 42s</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-surface-variant shadow-[0px_2px_8px_rgba(0,0,0,0.06)] flex items-center space-x-lg">
+<div class="bg-tertiary-fixed p-md rounded-lg">
+<span class="material-symbols-outlined text-tertiary" data-icon="speed">speed</span>
+</div>
+<div>
+<div class="text-outline font-label-small">Accuracy Rate</div>
+<div class="text-h3 font-h3">High Efficiency</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Question Breakdown Header -->
+<div class="flex items-center justify-between border-b border-surface-variant pb-md pt-lg">
+<h2 class="font-h2 text-h2">Detailed Review</h2>
+<div class="flex space-x-sm">
+<div class="flex items-center space-x-xs text-secondary">
+<span class="w-3 h-3 bg-secondary rounded-full"></span>
+<span class="font-label-small">Correct</span>
+</div>
+<div class="flex items-center space-x-xs text-error">
+<span class="w-3 h-3 bg-error rounded-full"></span>
+<span class="font-label-small">Incorrect</span>
+</div>
+</div>
+</div>
+<!-- Questions List -->
+<div class="space-y-md">
+<!-- Question 1: Correct -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border-l-4 border-l-secondary shadow-[0px_2px_8px_rgba(0,0,0,0.06)]">
+<div class="flex justify-between mb-md">
+<span class="font-label-bold text-outline uppercase tracking-wider">Question 01</span>
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="font-body-question text-body-question text-on-surface mb-lg">What is the primary role of the mitochondria within a eukaryotic cell?</p>
+<div class="grid gap-sm">
+<div class="flex items-center p-md bg-secondary-container text-on-secondary-container border border-secondary/20 rounded-lg">
+<span class="material-symbols-outlined mr-md" data-icon="radio_button_checked">radio_button_checked</span>
+<span class="font-body-standard">ATP Production and Energy Conversion</span>
+<span class="ml-auto font-label-bold">Your Choice &amp; Correct</span>
+</div>
+<div class="flex items-center p-md border border-surface-variant rounded-lg opacity-60">
+<span class="material-symbols-outlined mr-md" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<span class="font-body-standard">Protein Synthesis and Transport</span>
+</div>
+</div>
+</div>
+<!-- Question 2: Incorrect -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border-l-4 border-l-error shadow-[0px_2px_8px_rgba(0,0,0,0.06)]">
+<div class="flex justify-between mb-md">
+<span class="font-label-bold text-outline uppercase tracking-wider">Question 02</span>
+<span class="material-symbols-outlined text-error" data-icon="cancel" style="font-variation-settings: 'FILL' 1;">cancel</span>
+</div>
+<p class="font-body-question text-body-question text-on-surface mb-lg">Which architectural style is characterized by the use of pointed arches and ribbed vaults?</p>
+<div class="grid gap-sm">
+<div class="flex items-center p-md bg-error-container text-on-error-container border border-error/20 rounded-lg">
+<span class="material-symbols-outlined mr-md" data-icon="radio_button_checked">radio_button_checked</span>
+<span class="font-body-standard">Romanesque Architecture</span>
+<span class="ml-auto font-label-bold">Your Choice</span>
+</div>
+<div class="flex items-center p-md bg-secondary-container text-on-secondary-container border border-secondary/20 rounded-lg">
+<span class="material-symbols-outlined mr-md" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-standard">Gothic Architecture</span>
+<span class="ml-auto font-label-bold">Correct Answer</span>
+</div>
+</div>
+</div>
+<!-- Question 3: Correct -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border-l-4 border-l-secondary shadow-[0px_2px_8px_rgba(0,0,0,0.06)]">
+<div class="flex justify-between mb-md">
+<span class="font-label-bold text-outline uppercase tracking-wider">Question 03</span>
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="font-body-question text-body-question text-on-surface mb-lg">In macroeconomics, what does the term 'GDP' stand for?</p>
+<div class="grid gap-sm">
+<div class="flex items-center p-md bg-secondary-container text-on-secondary-container border border-secondary/20 rounded-lg">
+<span class="material-symbols-outlined mr-md" data-icon="radio_button_checked">radio_button_checked</span>
+<span class="font-body-standard">Gross Domestic Product</span>
+<span class="ml-auto font-label-bold">Your Choice &amp; Correct</span>
+</div>
+<div class="flex items-center p-md border border-surface-variant rounded-lg opacity-60">
+<span class="material-symbols-outlined mr-md" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<span class="font-body-standard">General Domestic Profits</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Sidebar Actions & Suggested Content -->
+<div class="md:col-span-12 lg:col-span-4 space-y-lg">
+<!-- CTA Card -->
+<div class="bg-primary p-xl rounded-xl text-on-primary shadow-lg sticky top-24">
+<h3 class="font-h3 text-h3 mb-md text-white">Ready for another challenge?</h3>
+<p class="font-body-standard mb-xl text-primary-fixed-dim">Continue your learning journey and improve your standing on the leaderboard.</p>
+<button class="w-full bg-white text-primary font-label-bold py-md px-lg rounded-lg shadow-md hover:bg-primary-fixed transition-all active:scale-95 duration-150 mb-md">Take Another Quiz</button>
+<button class="w-full bg-primary-fixed-dim/20 border border-primary-fixed-dim/40 text-white font-label-bold py-md px-lg rounded-lg hover:bg-primary-fixed-dim/30 transition-all">View Certificate</button>
+</div>
+<!-- Recommendation Card -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-surface-variant shadow-[0px_2px_8px_rgba(0,0,0,0.06)]">
+<h4 class="font-label-bold text-on-surface uppercase tracking-wider mb-lg">Recommended for You</h4>
+<div class="space-y-md">
+<div class="flex items-center space-x-md group cursor-pointer">
+<div class="w-16 h-16 rounded-lg bg-surface-variant flex-shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, scientific laboratory setting with microscopes and glassware on a white table. The lighting is bright and clinical, reflecting a modern light-mode design. Blue and white tones dominate the scene, suggesting professional research and academic rigor. The mood is quiet and focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhHO26ezc_-EQrrSAKLf8zmacU94bwhidAFJN7rpLY8PXK6TbiMncMCpPEjs7sP1zXCzOo6TTAGkZHTXv-3DZY4lGiTtGBxyuE8SzEHspDNzVcKG_qHmbaRSBr0feO1kqiI8Viy8UELCB322BKm6lZ_45BGKwt61V9AZ5wohciaNV7MyujFlGQ4whx9Bsic7GY7ZW0GxXNCJMxWs5goy2Wfc_W5kuZR79p_hqJnBpqy4hyDLH2WQ98or5lFC8QJBVnrb5-PMWyVqw"/>
+</div>
+<div>
+<div class="font-label-bold text-on-surface group-hover:text-primary transition-colors">Advanced Cellular Biology</div>
+<div class="text-label-small text-outline">12 Questions • 20 Mins</div>
+</div>
+</div>
+<div class="flex items-center space-x-md group cursor-pointer">
+<div class="w-16 h-16 rounded-lg bg-surface-variant flex-shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist architectural shot of a contemporary building with sharp angles and clean concrete lines against a clear blue sky. The visual style is modern and professional with a bright, high-key lighting approach. The overall palette consists of muted greys, whites, and sky blues, creating a sense of clarity and structural precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSWjGvmRnDFOR140n2yKZWkzNlnPDUeE8uewPd-Cpd7K81yb9GzSv6M5psbdlAqxzR3r_iglr53Wx9y0KS1ti1uoeLIjYihyryi2LhAIbojkm5IHEtXZ0Ejc2feu74-OZGYtiGJKtHQ7xRkfKF7V9QFaZSj-3fvW8F8cwctKlDtRbsXsVT6BsppgNSIKsGyTOuQ9uGMuflDCE38doZtj2D8_eR9SkJl3IK314Jc89FWCTbgK-m_1Kcm2AhlD9hkPgctLDBcd6_kgo"/>
+</div>
+<div>
+<div class="font-label-bold text-on-surface group-hover:text-primary transition-colors">History of Architecture</div>
+<div class="text-label-small text-outline">15 Questions • 25 Mins</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Summary -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-surface-variant shadow-[0px_2px_8px_rgba(0,0,0,0.06)]">
+<h4 class="font-label-bold text-on-surface uppercase tracking-wider mb-lg">Performance Trend</h4>
+<div class="flex items-end justify-between h-24 px-md">
+<div class="w-6 bg-primary/20 rounded-t-sm h-[40%]"></div>
+<div class="w-6 bg-primary/20 rounded-t-sm h-[60%]"></div>
+<div class="w-6 bg-primary/20 rounded-t-sm h-[50%]"></div>
+<div class="w-6 bg-primary/20 rounded-t-sm h-[75%]"></div>
+<div class="w-6 bg-primary rounded-t-sm h-[90%]"></div>
+</div>
+<div class="flex justify-between text-[10px] text-outline mt-sm px-xs uppercase font-bold">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span>
+</div>
+<p class="text-label-small text-outline mt-lg">Your accuracy improved by 12% compared to last week!</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 mt-auto w-full">
+<div class="max-w-[1120px] mx-auto py-12 px-6 flex flex-col md:flex-row justify-between items-center">
+<div class="mb-lg md:mb-0">
+<div class="text-md font-bold text-slate-700 dark:text-slate-300">QuizMaster Pro</div>
+<p class="font-['Inter'] text-xs text-slate-500 dark:text-slate-400 mt-sm">© 2024 QuizMaster Pro. Professional Assessment Solutions.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-lg">
+<a class="font-['Inter'] text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Cookie Policy</a>
+<a class="font-['Inter'] text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+</body></html>

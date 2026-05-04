@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2e3039",
+                    "background": "#faf8ff",
+                    "outline": "#737686",
+                    "outline-variant": "#c3c6d7",
+                    "error": "#ba1a1a",
+                    "surface": "#faf8ff",
+                    "primary-container": "#2563eb",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-secondary-fixed-variant": "#005236",
+                    "secondary-container": "#6cf8bb",
+                    "surface-variant": "#e1e2ed",
+                    "surface-dim": "#d9d9e5",
+                    "surface-tint": "#0053db",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f0f0fb",
+                    "surface-container-high": "#e7e7f3",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#dbe1ff",
+                    "tertiary": "#943700",
+                    "on-tertiary-container": "#ffede6",
+                    "on-secondary-container": "#00714d",
+                    "tertiary-container": "#bc4800",
+                    "secondary": "#006c49",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-highest": "#e1e2ed",
+                    "on-surface-variant": "#434655",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-secondary-fixed": "#002113",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#faf8ff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "inverse-primary": "#b4c5ff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#00174b",
+                    "on-primary-container": "#eeefff",
+                    "surface-container-low": "#f3f3fe",
+                    "on-surface": "#191b23",
+                    "primary": "#004ac6",
+                    "surface-container": "#ededf9",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "on-background": "#191b23"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "container-max": "1120px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "h2": ["Inter"],
+                    "label-small": ["Public Sans"],
+                    "body-standard": ["Public Sans"],
+                    "body-question": ["Public Sans"],
+                    "label-bold": ["Public Sans"],
+                    "h3": ["Inter"],
+                    "h1": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-small": ["12px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "body-standard": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-question": ["16px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                    "label-bold": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-shadow {
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.06);
+        }
+        .card-shadow-hover:hover {
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-standard min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 flex flex-col h-full py-4 space-y-2 h-screen w-64 border-r border-slate-200 bg-slate-50">
+<div class="px-6 mb-8">
+<h1 class="text-lg font-bold text-slate-900 font-h1">Admin Console</h1>
+<p class="text-xs text-slate-500 font-body-standard">System Overview</p>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100 transition-all duration-200 ease-in-out hover:translate-x-1 rounded-lg font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100 transition-all duration-200 ease-in-out hover:translate-x-1 rounded-lg font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                Question Bank
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-700 border-r-4 border-blue-600 transition-all duration-200 ease-in-out hover:translate-x-1 font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+                Categories
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100 transition-all duration-200 ease-in-out hover:translate-x-1 rounded-lg font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100 transition-all duration-200 ease-in-out hover:translate-x-1 rounded-lg font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="px-4 mb-6">
+<button class="w-full py-3 bg-primary text-on-primary font-label-bold rounded-lg flex items-center justify-center gap-2 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                Create New Quiz
+            </button>
+</div>
+<div class="px-4 border-t border-slate-200 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100 rounded-lg transition-all font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100 rounded-lg transition-all font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-10 bg-white border-b border-slate-200 shadow-sm">
+<div class="flex justify-between items-center h-16 px-6 max-w-[1120px] mx-auto w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold text-blue-700 tracking-tighter font-h1">QuizMaster Pro</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 hover:text-blue-600 font-medium text-sm transition-colors" href="#">Explore</a>
+<a class="text-blue-600 border-b-2 border-blue-600 pb-1 font-medium text-sm transition-colors" href="#">Categories</a>
+<a class="text-slate-500 hover:text-blue-600 font-medium text-sm transition-colors" href="#">Leaderboard</a>
+<a class="text-slate-500 hover:text-blue-600 font-medium text-sm transition-colors" href="#">Help</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-2 text-blue-600 hover:bg-slate-50 rounded-md transition-all font-label-bold text-sm">Admin Login</button>
+<button class="px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 rounded-md transition-all font-label-bold text-sm shadow-sm">Get Started</button>
+</div>
+</div>
+</header>
+<!-- Canvas Area -->
+<section class="p-lg max-w-[1120px] mx-auto w-full flex-1">
+<div class="mb-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-lg">
+<div>
+<h2 class="font-h1 text-h1 text-on-surface">Categories Management</h2>
+<p class="text-on-surface-variant font-body-standard mt-xs">Organize and maintain assessment curriculum structure.</p>
+</div>
+</div>
+<!-- Bento Layout for Category Management -->
+<div class="grid grid-cols-12 gap-lg mb-xl">
+<!-- Quick Actions / Add Category Section -->
+<div class="col-span-12 lg:col-span-4 space-y-lg">
+<div class="bg-white p-lg rounded-xl card-shadow border border-slate-100">
+<h3 class="font-h3 text-h3 mb-md">Add New Category</h3>
+<div class="space-y-md">
+<div>
+<label class="block text-label-small text-outline font-label-bold mb-xs">Category Name</label>
+<input class="w-full px-md py-sm border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all font-body-standard" placeholder="e.g. Advanced Mathematics" type="text"/>
+</div>
+<div>
+<label class="block text-label-small text-outline font-label-bold mb-xs">Short Description</label>
+<textarea class="w-full px-md py-sm border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all font-body-standard resize-none" placeholder="Define the scope of this category..." rows="3"></textarea>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary font-label-bold rounded-lg shadow-sm hover:shadow-md transition-all active:scale-95">
+                                Add Category
+                            </button>
+</div>
+</div>
+<div class="bg-primary-container text-on-primary-container p-lg rounded-xl card-shadow flex flex-col justify-between overflow-hidden relative">
+<div class="relative z-10">
+<h4 class="font-h3 text-lg mb-xs">Management Tip</h4>
+<p class="text-sm opacity-90 font-body-standard leading-relaxed">Regularly audit categories with zero questions to maintain a clean student experience.</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl opacity-10" data-icon="lightbulb">lightbulb</span>
+</div>
+</div>
+<!-- Categories List -->
+<div class="col-span-12 lg:col-span-8">
+<div class="bg-white rounded-xl card-shadow border border-slate-100 overflow-hidden">
+<div class="p-lg border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+<h3 class="font-h2 text-h2">Existing Categories</h3>
+<div class="flex items-center bg-white border border-outline-variant rounded-lg px-sm">
+<span class="material-symbols-outlined text-outline text-md" data-icon="search">search</span>
+<input class="border-none focus:ring-0 text-sm font-body-standard py-2 w-48" placeholder="Filter categories..." type="text"/>
+</div>
+</div>
+<div class="divide-y divide-slate-100">
+<!-- Category Item 1 -->
+<div class="p-lg flex items-center justify-between hover:bg-slate-50/80 transition-colors group">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="calculate">calculate</span>
+</div>
+<div>
+<h4 class="font-label-bold text-on-surface">Data Structures &amp; Algorithms</h4>
+<div class="flex items-center gap-md mt-xs">
+<span class="flex items-center gap-1 text-label-small text-outline">
+<span class="material-symbols-outlined text-xs" data-icon="quiz">quiz</span>
+                                                124 Questions
+                                            </span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="text-label-small text-secondary font-semibold">Active</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-sm text-outline hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="Edit Category">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-sm text-outline hover:text-error hover:bg-error/10 rounded-lg transition-all" title="Delete Category">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Category Item 2 -->
+<div class="p-lg flex items-center justify-between hover:bg-slate-50/80 transition-colors group">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="biology">science</span>
+</div>
+<div>
+<h4 class="font-label-bold text-on-surface">Molecular Biology</h4>
+<div class="flex items-center gap-md mt-xs">
+<span class="flex items-center gap-1 text-label-small text-outline">
+<span class="material-symbols-outlined text-xs" data-icon="quiz">quiz</span>
+                                                86 Questions
+                                            </span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="text-label-small text-secondary font-semibold">Active</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-sm text-outline hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="Edit Category">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-sm text-outline hover:text-error hover:bg-error/10 rounded-lg transition-all" title="Delete Category">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Category Item 3 -->
+<div class="p-lg flex items-center justify-between hover:bg-slate-50/80 transition-colors group">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</div>
+<div>
+<h4 class="font-label-bold text-on-surface">Modern History</h4>
+<div class="flex items-center gap-md mt-xs">
+<span class="flex items-center gap-1 text-label-small text-outline">
+<span class="material-symbols-outlined text-xs" data-icon="quiz">quiz</span>
+                                                212 Questions
+                                            </span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="text-label-small text-secondary font-semibold">Active</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-sm text-outline hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="Edit Category">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-sm text-outline hover:text-error hover:bg-error/10 rounded-lg transition-all" title="Delete Category">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Category Item 4 (Low Count Warning) -->
+<div class="p-lg flex items-center justify-between hover:bg-slate-50/80 transition-colors group">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 bg-slate-100 text-slate-500 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+</div>
+<div>
+<h4 class="font-label-bold text-on-surface">Systems Architecture</h4>
+<div class="flex items-center gap-md mt-xs">
+<span class="flex items-center gap-1 text-label-small text-error font-medium">
+<span class="material-symbols-outlined text-xs" data-icon="warning">warning</span>
+                                                8 Questions
+                                            </span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="text-label-small text-outline">Draft</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-sm text-outline hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="Edit Category">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-sm text-outline hover:text-error hover:bg-error/10 rounded-lg transition-all" title="Delete Category">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+<div class="p-md bg-slate-50 border-t border-slate-100 flex justify-center">
+<button class="text-sm font-label-bold text-primary flex items-center gap-1 hover:underline">
+                                View All Categories
+                                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Bar (Asymmetric Detail) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="bg-white p-lg rounded-xl border border-slate-100 flex items-center gap-lg card-shadow">
+<div class="w-14 h-14 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" data-icon="layers">layers</span>
+</div>
+<div>
+<p class="text-label-small text-outline uppercase tracking-wider font-bold">Total Categories</p>
+<p class="text-h2 font-h2">24</p>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl border border-slate-100 flex items-center gap-lg card-shadow">
+<div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" data-icon="library_books">library_books</span>
+</div>
+<div>
+<p class="text-label-small text-outline uppercase tracking-wider font-bold">Total Questions</p>
+<p class="text-h2 font-h2">1,842</p>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl border border-slate-100 flex items-center gap-lg card-shadow">
+<div class="w-14 h-14 rounded-full bg-tertiary-fixed text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<p class="text-label-small text-outline uppercase tracking-wider font-bold">Completion Rate</p>
+<p class="text-h2 font-h2">94.2%</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-100 mt-auto bg-white">
+<div class="max-w-[1120px] mx-auto py-12 px-6 flex flex-col md:flex-row justify-between items-center">
+<div class="mb-6 md:mb-0">
+<p class="text-md font-bold text-slate-700 font-h2 mb-2">QuizMaster Pro</p>
+<p class="text-xs text-slate-500 font-body-standard">© 2024 QuizMaster Pro. Professional Assessment Solutions.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-xs text-slate-500 font-body-standard hover:text-slate-900 transition-colors" href="#">Privacy Policy</a>
+<a class="text-xs text-slate-500 font-body-standard hover:text-slate-900 transition-colors" href="#">Terms of Service</a>
+<a class="text-xs text-slate-500 font-body-standard hover:text-slate-900 transition-colors" href="#">Cookie Policy</a>
+<a class="text-xs text-slate-500 font-body-standard hover:text-slate-900 transition-colors" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB (Hidden on management pages by rule, but shown here for layout demo if it were home) -->
+<!-- Suppressed per rules for Management/Settings screens -->
+</body></html>

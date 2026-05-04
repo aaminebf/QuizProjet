@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Login - QuizMaster Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2e3039",
+                    "background": "#faf8ff",
+                    "outline": "#737686",
+                    "outline-variant": "#c3c6d7",
+                    "error": "#ba1a1a",
+                    "surface": "#faf8ff",
+                    "primary-container": "#2563eb",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-secondary-fixed-variant": "#005236",
+                    "secondary-container": "#6cf8bb",
+                    "surface-variant": "#e1e2ed",
+                    "surface-dim": "#d9d9e5",
+                    "surface-tint": "#0053db",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f0f0fb",
+                    "surface-container-high": "#e7e7f3",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#dbe1ff",
+                    "tertiary": "#943700",
+                    "on-tertiary-container": "#ffede6",
+                    "on-secondary-container": "#00714d",
+                    "tertiary-container": "#bc4800",
+                    "secondary": "#006c49",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-highest": "#e1e2ed",
+                    "on-surface-variant": "#434655",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-secondary-fixed": "#002113",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#faf8ff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "inverse-primary": "#b4c5ff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#00174b",
+                    "on-primary-container": "#eeefff",
+                    "surface-container-low": "#f3f3fe",
+                    "on-surface": "#191b23",
+                    "primary": "#004ac6",
+                    "surface-container": "#ededf9",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "on-background": "#191b23"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "container-max": "1120px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "h2": ["Inter"],
+                    "label-small": ["Public Sans"],
+                    "body-standard": ["Public Sans"],
+                    "body-question": ["Public Sans"],
+                    "label-bold": ["Public Sans"],
+                    "h3": ["Inter"],
+                    "h1": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-small": ["12px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "body-standard": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-question": ["16px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                    "label-bold": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background: radial-gradient(circle at top right, #eeefff 0%, #faf8ff 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .login-card {
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.06);
+            transition: box-shadow 0.2s ease-in-out;
+        }
+        .login-card:hover {
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="font-body-standard text-on-background">
+<!-- TopNavBar (Shell Hidden for Transactional Page as per Shell Visibility & Relevance Rule) -->
+<main class="flex-grow flex items-center justify-center px-6 py-xl">
+<div class="w-full max-w-[440px]">
+<!-- Brand Identity Header -->
+<div class="text-center mb-xl">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-primary mb-md shadow-sm">
+<span class="material-symbols-outlined text-on-primary text-[32px]" data-icon="shield_lock">shield_lock</span>
+</div>
+<h1 class="font-h1 text-h1 text-on-surface tracking-tight">QuizMaster Pro</h1>
+<p class="font-body-standard text-on-surface-variant mt-xs">Professional Assessment Solutions</p>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-container-lowest rounded-xl p-xl login-card border border-surface-variant">
+<header class="mb-lg">
+<h2 class="font-h2 text-h2 text-on-surface">Admin Login</h2>
+<p class="font-label-bold text-label-bold text-on-surface-variant">Enter your credentials to access the console</p>
+</header>
+<form class="space-y-lg">
+<!-- Email Field -->
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface" for="email">Email Address</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-md flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="mail">mail</span>
+</div>
+<input class="w-full pl-[48px] pr-md py-md bg-surface-container-low border border-outline-variant rounded-lg font-body-standard focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-outline" id="email" name="email" placeholder="admin@quizmaster.pro" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-xs">
+<div class="flex justify-between items-center">
+<label class="font-label-bold text-label-bold text-on-surface" for="password">Password</label>
+<a class="font-label-small text-label-small text-primary hover:underline" href="#">Forgot password?</a>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-md flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="lock">lock</span>
+</div>
+<input class="w-full pl-[48px] pr-[48px] py-md bg-surface-container-low border border-outline-variant rounded-lg font-body-standard focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-outline" id="password" name="password" placeholder="••••••••" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-md flex items-center text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me Toggle -->
+<div class="flex items-center space-x-md">
+<input class="w-5 h-5 text-primary border-outline-variant rounded focus:ring-primary" id="remember" type="checkbox"/>
+<label class="font-label-bold text-label-bold text-on-surface-variant cursor-pointer" for="remember">Remember this device</label>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary text-on-primary font-h3 text-h3 py-md rounded-lg shadow-sm hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-all active:scale-[0.98] duration-150 flex items-center justify-center space-x-sm" type="submit">
+<span>Login</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="login">login</span>
+</button>
+</form>
+<!-- Support Link -->
+<div class="mt-lg pt-lg border-t border-surface-variant text-center">
+<p class="font-label-small text-label-small text-on-surface-variant">
+                        Need technical assistance? 
+                        <a class="text-primary font-label-bold hover:underline" href="#">Contact Support</a>
+</p>
+</div>
+</div>
+<!-- Security Badge Area -->
+<div class="mt-lg flex items-center justify-center space-x-lg opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center space-x-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="encrypted">encrypted</span>
+<span class="font-label-small text-label-small uppercase tracking-widest">SSL Secure</span>
+</div>
+<div class="flex items-center space-x-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified_user">verified_user</span>
+<span class="font-label-small text-label-small uppercase tracking-widest">Enterprise Ready</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Component (Mapping JSON Keys) -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 mt-auto">
+<div class="max-w-[1120px] mx-auto py-12 px-6 flex flex-col md:flex-row justify-between items-center">
+<div class="mb-md md:mb-0">
+<p class="text-md font-bold text-slate-700 dark:text-slate-300">© 2024 QuizMaster Pro. Professional Assessment Solutions.</p>
+</div>
+<nav class="flex flex-wrap justify-center gap-md">
+<a class="font-['Inter'] text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Cookie Policy</a>
+<a class="font-['Inter'] text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Contact Us</a>
+</nav>
+</div>
+</footer>
+</body></html>
